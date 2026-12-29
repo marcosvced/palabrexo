@@ -1,10 +1,15 @@
 import type { Ref } from 'vue'
-import type { Alert } from '~/src/core/alert/domain/entities/AlertModel'
+import type { Alert, NewAlertPayload } from '~/src/core/alert/domain/entities/AlertModel'
 import type { NewSuccessAlertUseCase } from '~/src/core/alert/domain/application/actions/NewSuccessAlertUseCase'
 import { AlertKind } from '~/src/core/alert/domain/entities/AlertKind'
 import type { NewInfoAlertUseCase } from '~/src/core/alert/domain/application/actions/NewInfoAlertUseCase'
 import type { NewErrorAlertUseCase } from '~/src/core/alert/domain/application/actions/NewErrorAlertUseCase'
 import { Presenter } from '~/src/core/common/presentation/Presenter'
+
+// crypto.randomUUID only exists in secure contexts (https or localhost)
+function newAlertId() {
+  return crypto.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`
+}
 
 export class AlertsPresenter extends Presenter {
   constructor(
@@ -20,14 +25,13 @@ export class AlertsPresenter extends Presenter {
     this.store = defineStore(key, () => {
       const state: Ref<Alert[]> = ref([])
       const remove = (alert: Alert) => {
-        state.value.splice(state.value.indexOf(alert), 1)
+        state.value = state.value.filter(({ id }) => id !== alert.id)
       }
 
-      const dispatch = async (kind: AlertKind, payload?: Omit<Partial<Alert>, 'kind'>) => {
-        const alert: Alert = await this._classify(kind, payload)
-        alert.subscribe(remove)
-        alert.destroy()
+      const dispatch = async (kind: AlertKind, payload?: Omit<NewAlertPayload, 'id'>) => {
+        const alert: Alert = await this._classify(kind, { ...payload, id: newAlertId() })
         state.value.push(alert)
+        setTimeout(() => remove(alert), alert.elapsed)
       }
 
       return {
@@ -38,7 +42,7 @@ export class AlertsPresenter extends Presenter {
     })
   }
 
-  private _classify(kind: AlertKind, payload?: Omit<Partial<Alert>, 'kind'>) {
+  private _classify(kind: AlertKind, payload: NewAlertPayload) {
     switch (kind) {
       case AlertKind.SUCCESS:
         return this.newSuccessAlertUseCase.execute(payload)
