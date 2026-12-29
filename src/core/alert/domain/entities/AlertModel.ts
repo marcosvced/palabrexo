@@ -1,4 +1,3 @@
-import { Serialize } from '~/src/core/common/domain/decorators/Serialize'
 import type { AlertKind } from '~/src/core/alert/domain/entities/AlertKind'
 
 export interface AlertModel {
@@ -11,7 +10,6 @@ export interface AlertModel {
 
 type Listener = (alert: Alert) => void
 
-@Serialize()
 export class Alert implements AlertModel {
   body: string[]
   icon?: string

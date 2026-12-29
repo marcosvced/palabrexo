@@ -4,14 +4,12 @@ import {
   GuessWordIsNotValidException,
   isGuessWordValid,
 } from '~/src/core/guess/domain/entities/GuessWord'
-import { Serialize } from '~/src/core/common/domain/decorators/Serialize'
 
 export interface GuessModel {
   result?: string
   word?: GuessWord
 }
 
-@Serialize()
 export class Guess implements GuessModel {
   result?: string
   word: GuessWord

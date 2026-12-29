@@ -2,7 +2,6 @@ import { GameStatus } from '~/src/core/game/domain/entities/GameStatus'
 import type { Guess } from '~/src/core/guess/domain/entities/GuessModel'
 import type { GameGuesses } from '~/src/core/game/domain/entities/GameGuesses'
 import { GameGuessesWordUsedException, isWordOnGuessList } from '~/src/core/game/domain/entities/GameGuesses'
-import { Serialize } from '~/src/core/common/domain/decorators/Serialize'
 
 export interface GameModel {
   status?: GameStatus
@@ -11,7 +10,6 @@ export interface GameModel {
   guesses?: Guess[]
 }
 
-@Serialize()
 export class Game implements GameModel {
   attempts: number
   guesses: GameGuesses

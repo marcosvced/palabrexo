@@ -3,7 +3,6 @@ export default defineNuxtConfig({
     devtools: {enabled: true},
     experimental: {
         renderJsonPayloads: true,
-        decorators: true
     },
     vite: {
         esbuild: false,
