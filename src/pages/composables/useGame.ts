@@ -1,6 +1,5 @@
 import type { ComputedRef } from 'vue'
 import { useGamePresenter } from '~/src/lib/composables/common/useGamePresenter'
-import { GameStatus } from '~/src/core/game/domain/entities/GameStatus'
 import type { Game } from '~/src/core/game/domain/entities/GameModel'
 
 export interface UseGame {
@@ -13,7 +12,7 @@ export interface UseGame {
 export async function useGame(): Promise<UseGame> {
   const gamePresenter = useGamePresenter()
   const { state: game } = storeToRefs(gamePresenter)
-  const isGameFinished = computed(() => game.value?.status === GameStatus.FINISHED || game.value?.status === GameStatus.WON)
+  const isGameFinished = computed(() => game.value?.isOver ?? false)
   await useAsyncData(() => gamePresenter.start().then(() => true))
 
   return {

@@ -1,9 +1,6 @@
 import { DictionaryRepositoryImpl } from '~/src/core/dictionary/infrastructure/repositories/DictionaryRepositoryImpl'
 import { GuessServiceImpl } from '~/src/core/guess/domain/application/services/GuessServiceImpl'
-import { SubmitGuessUseCase } from '~/src/core/guess/domain/application/actions/SubmitGuessUseCase'
-import {
-  CheckGuessWordIsInDictionaryUseCase,
-} from '~/src/core/guess/domain/application/actions/CheckGuessWordIsInDictionaryUseCase'
+import { PlayGuessUseCase } from '~/src/core/game/domain/application/actions/PlayGuessUseCase'
 import { GuessPresenter } from '~/src/core/guess/presentation/GuessPresenter'
 import { ApiClientImpl } from '~/src/core/common/infrastructure/api/ApiClientImpl'
 
@@ -16,8 +13,7 @@ export function useGuessPresenter() {
   const guessServiceImpl = new GuessServiceImpl(dictionaryRepositoryImpl)
 
   const presenter = new GuessPresenter(
-    new SubmitGuessUseCase(guessServiceImpl),
-    new CheckGuessWordIsInDictionaryUseCase(guessServiceImpl),
+    new PlayGuessUseCase(guessServiceImpl),
   )
 
   return presenter.store
