@@ -10,8 +10,8 @@ export function useAlertsPresenter() {
   const infoAlertUseCase = new NewInfoAlertUseCase(service)
   const errorAlertUseCase = new NewErrorAlertUseCase(service)
   const presenter = new AlertsPresenter(
-    successAlertUseCase,
     infoAlertUseCase,
+    successAlertUseCase,
     errorAlertUseCase,
   )
   return presenter.store

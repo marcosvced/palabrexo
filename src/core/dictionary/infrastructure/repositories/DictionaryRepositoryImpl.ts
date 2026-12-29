@@ -6,7 +6,7 @@ import {
   DictionaryNotFoundException,
 } from '~/src/core/dictionary/domain/entities/DictionaryDefinition'
 import type { DictionaryDefinitionMapper } from '~/src/core/dictionary/infrastructure/mappers/DictionaryDefinitionMapper'
-import { ResponseStatus } from '~/src/core/common/domain/entities/ResponseStatus'
+import { ResponseStatus } from '~/src/core/common/infrastructure/api/ResponseStatus'
 import { UnexpectedException } from '~/src/core/common/domain/entities/DataException'
 
 export class DictionaryRepositoryImpl implements DictionaryRepository {
