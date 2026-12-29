@@ -3,24 +3,18 @@ import type { Ref } from 'vue'
 import { useGamePresenter } from '~/src/lib/composables/common/useGamePresenter'
 import { Guess } from '~/src/core/guess/domain/entities/GuessModel'
 import type { DataException, HandlerException } from '~/src/core/common/domain/entities/DataException'
-import type { SubmitGuessUseCase } from '~/src/core/guess/domain/application/actions/SubmitGuessUseCase'
-import type {
-  CheckGuessWordIsInDictionaryUseCase,
-} from '~/src/core/guess/domain/application/actions/CheckGuessWordIsInDictionaryUseCase'
-import type { GuessResult } from '~/src/core/guess/domain/entities/GuessResult'
+import type { PlayGuessUseCase } from '~/src/core/game/domain/application/actions/PlayGuessUseCase'
 import { GuessWordException, WORD_LENGTH } from '~/src/core/guess/domain/entities/GuessWord'
-import { GuessLetterResult } from '~/src/core/guess/domain/entities/GuessLetterResult'
-import { GameStatus } from '~/src/core/game/domain/entities/GameStatus'
 import { normalizeWord } from '~/src/core/common/helpers/normalizeWord'
 import { useAlertsPresenter } from '~/src/lib/composables/common/useAlertsPresenter'
 import { AlertKind } from '~/src/core/alert/domain/entities/AlertKind'
 import { Presenter } from '~/src/core/common/presentation/Presenter'
 import { GameGuessesException } from '~/src/core/game/domain/entities/GameGuesses'
+import { GameException } from '~/src/core/game/domain/entities/GameModel'
 
 export class GuessPresenter extends Presenter implements HandlerException {
   constructor(
-    private readonly submitGuessUseCase: SubmitGuessUseCase,
-    private readonly checkInDictionaryUseCase: CheckGuessWordIsInDictionaryUseCase,
+    private readonly playGuessUseCase: PlayGuessUseCase,
   ) {
     super()
     this.defineStore('GuessPresenter')
@@ -32,33 +26,29 @@ export class GuessPresenter extends Presenter implements HandlerException {
       const { state: game } = storeToRefs(gamePresenter)
 
       const state: Ref<Guess | undefined> = ref()
+      let submitting = false
 
       const submit = async () => {
-        if (!state.value || !game.value) {
+        if (!state.value || !game.value || game.value.isOver || submitting) {
           return
         }
 
+        const currentGame = game.value
+        submitting = true
         this.logger.info('GuessPresenter.Submit()', { word: state.value?.word })
 
         try {
-          state.value.ensureGuessIsValid()
-          game.value.ensureWordHasNotBeenUsed(state.value.word)
-
-          await this.checkInDictionaryUseCase.execute(state.value.word)
-          const result: GuessResult = await this.submitGuessUseCase.execute({
-            target: game.value.wordToGuess ?? '',
-            guess: state.value.word,
-          })
-
-          gamePresenter.setGuesses(new Guess({ result, word: state.value.word }))
-
-          if (result === Array.from({ length: WORD_LENGTH }).fill(GuessLetterResult.VALID).join('')) {
-            gamePresenter.setStatus(GameStatus.WON)
-          }
+          const updated = await this.playGuessUseCase.execute({ game: currentGame, word: state.value.word })
+          // Drop the result if the game changed (restart/finish) while the guess was in flight.
+          if (game.value === currentGame)
+            gamePresenter.update(updated)
           state.value = undefined
         }
         catch (e) {
           await this.handlerException(e as DataException, state.value?.word)
+        }
+        finally {
+          submitting = false
         }
       }
 
@@ -77,6 +67,9 @@ export class GuessPresenter extends Presenter implements HandlerException {
   }
 
   async handlerException(exception: DataException, word?: string): Promise<void> {
+    if (exception.kind === GameException.IS_OVER)
+      return
+
     const alertsPresenter = useAlertsPresenter()
     let title = ''
     let body = []

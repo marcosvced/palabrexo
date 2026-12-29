@@ -2,8 +2,10 @@ import type { GuessWord } from '~/src/core/guess/domain/entities/GuessWord'
 import {
   GuessWordIsNotDefinedException,
   GuessWordIsNotValidException,
+  WORD_LENGTH,
   isGuessWordValid,
 } from '~/src/core/guess/domain/entities/GuessWord'
+import { GuessLetterResult } from '~/src/core/guess/domain/entities/GuessLetterResult'
 
 export interface GuessModel {
   result?: string
@@ -27,5 +29,9 @@ export class Guess implements GuessModel {
     if (!isGuessWordValid(this.word)) {
       throw GuessWordIsNotValidException(this.word)
     }
+  }
+
+  isCorrect() {
+    return this.result === String(GuessLetterResult.VALID).repeat(WORD_LENGTH)
   }
 }
