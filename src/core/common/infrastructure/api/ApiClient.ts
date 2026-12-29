@@ -1,4 +1,4 @@
-import type { ApiResponse } from '~/src/core/common/domain/entities/ApiResponse'
+import type { ApiResponse } from '~/src/core/common/infrastructure/api/ApiResponse'
 
 export interface ApiClient {
   baseUrl?: string
