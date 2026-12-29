@@ -1,6 +1,5 @@
 import type { Ref } from 'vue'
-import type { GetAlphabetUseCase } from '~/src/core/dictionary/domain/application/actions/GetAlphabetUseCase'
-import type { GetLetterPerRowsUseCase } from '~/src/core/dictionary/domain/application/actions/GetLetterPerRowsUseCase'
+import type { GetKeyboardLayoutUseCase } from '~/src/core/dictionary/domain/application/actions/GetKeyboardLayoutUseCase'
 import type { GuessWord } from '~/src/core/guess/domain/entities/GuessWord'
 import type { DictionarySearchUseCase } from '~/src/core/dictionary/domain/application/actions/DictionarySearchUseCase'
 import type { DictionaryDefinition } from '~/src/core/dictionary/domain/entities/DictionaryDefinition'
@@ -8,8 +7,7 @@ import { Presenter } from '~/src/core/common/presentation/Presenter'
 
 export class DictionaryPresenter extends Presenter {
   constructor(
-    private readonly getAlphabetUseCase: GetAlphabetUseCase,
-    private readonly getLetterPerRowsUseCase: GetLetterPerRowsUseCase,
+    private readonly getKeyboardLayoutUseCase: GetKeyboardLayoutUseCase,
     private readonly searchUseCase: DictionarySearchUseCase,
   ) {
     super()
@@ -20,12 +18,8 @@ export class DictionaryPresenter extends Presenter {
     this.store = defineStore(key, () => {
       const state: Ref<DictionaryDefinition[] | undefined> = ref()
 
-      const getAlphabet = async () => {
-        return await this.getAlphabetUseCase.execute()
-      }
-
-      const getLetterPerRows = async () => {
-        return await this.getLetterPerRowsUseCase.execute()
+      const getKeyboardLayout = () => {
+        return this.getKeyboardLayoutUseCase.execute()
       }
 
       const search = async (word: GuessWord) => {
@@ -34,8 +28,7 @@ export class DictionaryPresenter extends Presenter {
 
       return {
         state,
-        getAlphabet,
-        getLetterPerRows,
+        getKeyboardLayout,
         search,
       }
     })

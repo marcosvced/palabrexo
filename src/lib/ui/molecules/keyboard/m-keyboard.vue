@@ -10,7 +10,7 @@ export interface KeyboardProps {
 }
 const props = withDefaults(defineProps<KeyboardProps>(), {})
 
-const { letterPerRow, letters } = await useDictionary()
+const { letterPerRow, letters } = useDictionary()
 
 const { invalidKeys } = useInvalidKeys(props)
 
