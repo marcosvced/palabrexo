@@ -11,7 +11,10 @@ export class Dictionary {
   private readonly _lettersPerRow: number
   private _definitions: DictionaryDefinition[] = []
 
-  constructor(private readonly lang: Lang) {
+  private readonly lang: Lang
+
+  constructor({ lang }: { lang: Lang }) {
+    this.lang = lang
     this._alphabet = this._getLangAlphabet(lang)
     this._lettersPerRow = this._getLettersPerRow(lang)
   }

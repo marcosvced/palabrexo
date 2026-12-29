@@ -1,11 +1,8 @@
-import { Serialize } from '~/src/core/common/domain/decorators/Serialize'
-
 interface Left<L> { kind: 'left', leftValue: L }
 interface Right<R> { kind: 'right', rightValue: R }
 
 type EitherValue<L, R> = Left<L> | Right<R>
 
-@Serialize()
 export class Either<L, R> {
   constructor(private readonly value: EitherValue<L, R>) {
   }

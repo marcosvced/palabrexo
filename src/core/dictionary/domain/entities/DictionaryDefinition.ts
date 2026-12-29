@@ -1,4 +1,3 @@
-import { Serialize } from '~/src/core/common/domain/decorators/Serialize'
 import type { DataException } from '~/src/core/common/domain/entities/DataException'
 
 export interface DictionaryDefinitionModel {
@@ -9,7 +8,6 @@ export interface DictionaryDefinitionModel {
   synonym: string
 }
 
-@Serialize()
 export class DictionaryDefinition implements DictionaryDefinitionModel {
   definition: string
   example: string

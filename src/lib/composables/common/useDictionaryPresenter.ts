@@ -17,7 +17,7 @@ export function useDictionaryPresenter() {
     new ApiClientImpl(API_BASE_URL),
     new DictionaryDefinitionMapper(),
   )
-  const service: DictionaryServiceImpl = new DictionaryServiceImpl(new Dictionary('gl'))
+  const service: DictionaryServiceImpl = new DictionaryServiceImpl(new Dictionary({ lang: 'gl' }))
 
   const getAlphabetUseCase = new GetAlphabetUseCase(service)
   const getLetterPerRowsUseCase = new GetLetterPerRowsUseCase(service)
