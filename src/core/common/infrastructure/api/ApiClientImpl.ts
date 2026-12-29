@@ -1,6 +1,6 @@
 import type { ApiClient } from '~/src/core/common/infrastructure/api/ApiClient'
 import type { ApiResponse } from '~/src/core/common/domain/entities/ApiResponse'
-import { useEither } from '~/src/core/common/domain/entities/Either'
+import { useEither } from '~/src/core/common/domain/Either'
 
 export class ApiClientImpl implements ApiClient {
   constructor(readonly baseUrl: string) {

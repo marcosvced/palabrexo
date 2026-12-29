@@ -1,5 +1,5 @@
 import type { ResponseStatus } from './ResponseStatus'
-import type { Either } from '~/src/core/common/domain/entities/Either'
+import type { Either } from '~/src/core/common/domain/Either'
 
 interface Response {
   status: ResponseStatus

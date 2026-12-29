@@ -1,4 +1,4 @@
-import { Either } from '~/src/core/common/domain/entities/Either'
+import { Either } from '~/src/core/common/domain/Either'
 import { Alert } from '~/src/core/alert/domain/entities/AlertModel'
 import { Game } from '~/src/core/game/domain/entities/GameModel'
 import { Guess } from '~/src/core/guess/domain/entities/GuessModel'
